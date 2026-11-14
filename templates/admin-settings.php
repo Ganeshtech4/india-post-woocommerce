@@ -92,13 +92,13 @@ $env = get_option('ipw_environment', 'sandbox');
                     </div>
                 </div>
 
-                <div style="margin-top:15px;">
+                <div style="margin-top:15px;" id="ipw-sandbox-sim-row">
                     <label>
-                        <input type="checkbox" name="ipw_enable_sandbox_simulation" value="yes" <?php checked(get_option('ipw_enable_sandbox_simulation', 'yes'), 'yes'); ?>>
-                        <strong><?php esc_html_e('Enable Sandbox Fallback Simulator', 'india-post-woocommerce'); ?></strong>
+                        <input type="checkbox" name="ipw_enable_sandbox_simulation" value="yes" <?php checked(get_option('ipw_enable_sandbox_simulation', 'no'), 'yes'); ?>>
+                        <strong><?php esc_html_e('Enable Sandbox Fallback Simulator (Sandbox Only)', 'india-post-woocommerce'); ?></strong>
                     </label>
                     <p class="description" style="margin-left:24px;">
-                        <?php esc_html_e('Allows full WooCommerce order booking and tracking testing even if India Post test servers are in maintenance or static IP is awaiting whitelist approval.', 'india-post-woocommerce'); ?>
+                        <?php esc_html_e('Allows WooCommerce order booking and tracking testing in Sandbox even if India Post test servers are undergoing maintenance or IP is awaiting whitelist approval. Automatically inactive in Production.', 'india-post-woocommerce'); ?>
                     </p>
                 </div>
 

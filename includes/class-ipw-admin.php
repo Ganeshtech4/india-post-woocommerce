@@ -233,8 +233,7 @@ class IPW_Admin {
             'pickup_or_dropoff', 'awb_prefix', 'awb_counter_start', 'awb_counter_end',
             'awb_current_counter', 'awb_suffix', 'sender_name', 'sender_company',
             'sender_add_line_1', 'sender_add_line_2', 'sender_city', 'sender_state',
-            'sender_pincode', 'sender_mobile_no', 'sender_emailid', 'default_hsn', 'default_weight', 'otp_mode',
-            'enable_sandbox_simulation'
+            'sender_pincode', 'sender_mobile_no', 'sender_emailid', 'default_hsn', 'default_weight', 'otp_mode'
         );
 
         foreach ($text_fields as $field) {
@@ -243,8 +242,8 @@ class IPW_Admin {
             }
         }
 
-        // Toggles / Checkboxes
-        $checkboxes = array('show_weight_on_label');
+        // Toggles / Checkboxes (HTML checkboxes only POST when checked; unchecked must be saved as 'no')
+        $checkboxes = array('show_weight_on_label', 'enable_sandbox_simulation');
         foreach ($checkboxes as $cb) {
             $val = isset($_POST['ipw_' . $cb]) ? 'yes' : 'no';
             update_option('ipw_' . $cb, $val);
