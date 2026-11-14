@@ -131,7 +131,7 @@ class IPW_Label_Generator {
         }
 
         $active_contract_id = $contract_id ?: $default_contract;
-        $customer_id = get_option('ipw_customer_id', '1156062849');
+        $customer_id = get_option('ipw_customer_id', get_option('ipw_prod_username', '3000064781'));
 
         $barcode_svg = IPW_Barcode_Helper::generate_code128_svg($barcode, 45, 1.8);
 

@@ -78,7 +78,7 @@ class IPW_Activator {
         $defaults = array(
             'environment'               => 'sandbox', // sandbox or production
             'sandbox_base_url'          => 'https://test.cept.gov.in/beextcustomer',
-            'prod_base_url'             => 'https://api.cept.gov.in/beextcustomer',
+            'prod_base_url'             => 'https://app.indiapost.gov.in/beextcustomer',
             'sandbox_username'          => '9999999999',
             'sandbox_password'          => 'Dop@1234',
             'prod_username'             => '',

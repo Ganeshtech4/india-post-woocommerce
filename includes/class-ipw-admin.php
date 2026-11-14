@@ -434,8 +434,8 @@ class IPW_Admin {
 
         // 5. Live Booking API Test (allocates a guaranteed fresh, unused AWB)
         $test_awb = IPW_Barcode_Helper::get_next_available_awb('BUSINESS_PARCEL');
-        $cust_id = (get_option('ipw_environment', 'sandbox') === 'sandbox') ? '3000064781' : get_option('ipw_customer_id', '1156062849');
-        $contract_id = (get_option('ipw_environment', 'sandbox') === 'sandbox') ? '41585456' : get_option('ipw_contract_id');
+        $cust_id = (get_option('ipw_environment', 'sandbox') === 'sandbox') ? '3000064781' : get_option('ipw_customer_id', get_option('ipw_prod_username', '3000064781'));
+        $contract_id = (get_option('ipw_environment', 'sandbox') === 'sandbox') ? '41585456' : (get_option('ipw_contract_id_bp') ?: get_option('ipw_contract_id_sp', '41585456'));
         $bulk_ref = 'UAT_' . gmdate('YmdHis');
 
         $test_article = array(

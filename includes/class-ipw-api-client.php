@@ -81,7 +81,7 @@ class IPW_API_Client {
      */
     public function configure_curl_options($handle, $r, $url) {
         if (is_resource($handle) || is_object($handle)) {
-            if (strpos($url, 'cept.gov.in') !== false) {
+            if (strpos($url, 'cept.gov.in') !== false || strpos($url, 'indiapost.gov.in') !== false) {
                 if (defined('CURLOPT_IPRESOLVE') && defined('CURL_IPRESOLVE_V4')) {
                     curl_setopt($handle, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
                 }
@@ -104,7 +104,7 @@ class IPW_API_Client {
     public function get_base_url() {
         $env = get_option('ipw_environment', 'sandbox');
         if ($env === 'production') {
-            return rtrim(get_option('ipw_prod_base_url', 'https://api.cept.gov.in/beextcustomer'), '/');
+            return rtrim(get_option('ipw_prod_base_url', 'https://app.indiapost.gov.in/beextcustomer'), '/');
         }
         return rtrim(get_option('ipw_sandbox_base_url', 'https://test.cept.gov.in/beextcustomer'), '/');
     }

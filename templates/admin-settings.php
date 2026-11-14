@@ -79,15 +79,15 @@ $env = get_option('ipw_environment', 'sandbox');
                         <h4>Production Credentials (Live)</h4>
                         <p>
                             <label><?php esc_html_e('Production API Base URL:', 'india-post-woocommerce'); ?></label>
-                            <input type="text" name="ipw_prod_base_url" value="<?php echo esc_attr(get_option('ipw_prod_base_url', 'https://api.cept.gov.in/beextcustomer')); ?>" class="widefat">
+                            <input type="text" name="ipw_prod_base_url" value="<?php echo esc_attr(get_option('ipw_prod_base_url', 'https://app.indiapost.gov.in/beextcustomer')); ?>" class="widefat">
                         </p>
                         <p>
-                            <label><?php esc_html_e('Production Username / User ID:', 'india-post-woocommerce'); ?></label>
-                            <input type="text" name="ipw_prod_username" value="<?php echo esc_attr(get_option('ipw_prod_username', '')); ?>" class="widefat" placeholder="Issued by CEPT for Production">
+                            <label><?php esc_html_e('Production Username / Customer ID:', 'india-post-woocommerce'); ?></label>
+                            <input type="text" name="ipw_prod_username" value="<?php echo esc_attr(get_option('ipw_prod_username', '')); ?>" class="widefat" placeholder="Allocated Production Customer ID">
                         </p>
                         <p>
                             <label><?php esc_html_e('Production Password:', 'india-post-woocommerce'); ?></label>
-                            <input type="password" name="ipw_prod_password" value="<?php echo esc_attr(get_option('ipw_prod_password', '')); ?>" class="widefat" placeholder="Production Password">
+                            <input type="password" name="ipw_prod_password" value="<?php echo esc_attr(get_option('ipw_prod_password', 'Dop@1234')); ?>" class="widefat" placeholder="Dop@1234 (Default)">
                         </p>
                     </div>
                 </div>

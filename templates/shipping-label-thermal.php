@@ -14,7 +14,7 @@ $client_logo_path = IPW_PLUGIN_PATH . 'assets/img/DHRUVA_PUBLICATIONS.png';
 $client_logo_url  = IPW_PLUGIN_URL . 'assets/img/DHRUVA_PUBLICATIONS.png';
 $has_client_logo  = file_exists($client_logo_path);
 
-$customer_id = get_option('ipw_customer_id', '1156062849');
+$customer_id = get_option('ipw_customer_id', get_option('ipw_prod_username', '3000064781'));
 
 $type_upper = strtoupper(trim((string)$article_type));
 $is_business_parcel = ($type_upper === 'BUSINESS_PARCEL' || strpos($type_upper, 'BP') !== false || $type_upper === 'PARCEL');
