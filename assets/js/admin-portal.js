@@ -119,13 +119,20 @@
                         html += '<thead><tr><th>Office Name</th><th>Office ID</th><th>Type</th><th>City / Taluk</th><th>State</th><th>Delivery Hub</th></tr></thead><tbody>';
 
                         $.each(res.data.offices, function(idx, off) {
+                            var offName = off.office_name || off.officeName || off.officename || off.Name || 'N/A';
+                            var offId   = off.office_id || off.officeId || off.officeid || off.FacilityID || 'N/A';
+                            var offType = off.office_type_code || off.officeTypeCode || off.office_type || off.BranchType || 'SPO';
+                            var offCity = off.city_name || off.cityName || off.taluk_name || off.District || 'N/A';
+                            var offState= off.state_name || off.stateName || off.State || 'N/A';
+                            var isDeliv = off.delivery_office_flag === true || off.delivery_office_flag === 1 || off.delivery_office_flag === 'true' || off.delivery_office_flag === '1';
+
                             html += '<tr>';
-                            html += '<td><strong>' + escapeHtml(off.office_name || 'N/A') + '</strong></td>';
-                            html += '<td><code class="font-mono">' + escapeHtml(off.office_id || 'N/A') + '</code></td>';
-                            html += '<td><span class="ipw-type-pill">' + escapeHtml(off.office_type_code || 'SPO') + '</span></td>';
-                            html += '<td>' + escapeHtml(off.city_name || off.taluk_name || 'N/A') + '</td>';
-                            html += '<td>' + escapeHtml(off.state_name || 'N/A') + '</td>';
-                            html += '<td>' + (off.delivery_office_flag ? '<span class="status-ready" style="padding:2px 8px; border-radius:999px; font-weight:bold; font-size:11px;">✓ Delivery Office</span>' : '<span style="color:#94a3b8; font-size:11px;">Non-Delivery</span>') + '</td>';
+                            html += '<td><strong>' + escapeHtml(offName) + '</strong></td>';
+                            html += '<td><code class="font-mono">' + escapeHtml(offId) + '</code></td>';
+                            html += '<td><span class="ipw-type-pill">' + escapeHtml(offType) + '</span></td>';
+                            html += '<td>' + escapeHtml(offCity) + '</td>';
+                            html += '<td>' + escapeHtml(offState) + '</td>';
+                            html += '<td>' + (isDeliv ? '<span class="status-ready" style="padding:2px 8px; border-radius:999px; font-weight:bold; font-size:11px;">✓ Delivery Office</span>' : '<span style="color:#94a3b8; font-size:11px;">Non-Delivery</span>') + '</td>';
                             html += '</tr>';
                         });
 

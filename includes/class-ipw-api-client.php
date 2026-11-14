@@ -319,6 +319,13 @@ class IPW_API_Client {
         self::log_api_call('Pincode Search API', 'GET', $url, array('Authorization' => 'Bearer ' . substr($token, 0, 10) . '...'), null, $status_code, $body);
 
         if (is_array($data) && !empty($data)) {
+            // Check if results are nested under data/offices key
+            if (isset($data['data']) && is_array($data['data'])) {
+                return $data['data'];
+            }
+            if (isset($data['offices']) && is_array($data['offices'])) {
+                return $data['offices'];
+            }
             return $data;
         }
 
