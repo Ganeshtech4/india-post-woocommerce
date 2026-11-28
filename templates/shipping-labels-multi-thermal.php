@@ -87,7 +87,13 @@ $show_weight = get_option('ipw_show_weight_on_label', 'no') === 'yes';
         }
 
         @media print {
-            body {
+            html, body {
+                width: 100mm !important;
+                height: auto !important;
+                max-height: none !important;
+                overflow: visible !important;
+                margin: 0 !important;
+                padding: 0 !important;
                 background: #ffffff !important;
             }
 
