@@ -511,9 +511,9 @@ $show_weight = get_option('ipw_show_weight_on_label', 'no') === 'yes';
             }
 
             .ipw-a6-sheet {
-                width: 101mm !important;
-                height: 144mm !important;
-                max-height: 144mm !important;
+                width: 210mm !important;
+                height: 297mm !important;
+                max-height: 297mm !important;
                 margin: 0 !important;
                 padding: 1mm 0 !important;
                 border: none !important;
