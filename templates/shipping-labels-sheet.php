@@ -225,12 +225,13 @@ $show_weight = get_option('ipw_show_weight_on_label', 'no') === 'yes';
             width: 98mm;
             height: 138mm;
             box-sizing: border-box;
-            border: 1px dashed #cbd5e1;
+            border: 1.5px solid #000000;
+            border-radius: 3px;
             background: #ffffff;
-            padding: 3mm;
+            padding: 3.5mm 4mm;
             display: flex;
             flex-direction: column;
-            justify-content: flex-start;
+            justify-content: space-between;
             position: relative;
             overflow: hidden;
         }
@@ -243,15 +244,15 @@ $show_weight = get_option('ipw_show_weight_on_label', 'no') === 'yes';
             align-items: center;
             justify-content: center;
             color: #94a3b8;
-            font-size: 8px;
+            font-size: 10px;
             font-style: italic;
         }
 
         /* Sections Divider */
         .ipw-slot-section {
-            padding: 1.2mm 0;
+            padding: 2mm 0;
             margin: 0;
-            border-bottom: 1px solid #000000;
+            border-bottom: 1.2px solid #000000;
         }
 
         .ipw-slot-section:first-child {
@@ -265,35 +266,35 @@ $show_weight = get_option('ipw_show_weight_on_label', 'no') === 'yes';
 
         /* SECTION 1: TO (Recipient) */
         .ipw-sec-title {
-            font-size: 7.5px;
+            font-size: 10px;
             font-weight: 800;
-            line-height: 1.1;
+            line-height: 1.15;
             color: #000;
-            letter-spacing: 0.2px;
-            margin-bottom: 0.8px;
+            letter-spacing: 0.3px;
+            margin-bottom: 1.5px;
         }
 
         .ipw-recipient-name {
-            font-size: 8.5px;
+            font-size: 13px;
             font-weight: 900;
-            line-height: 1.15;
-            margin: 0.5px 0 1.2px;
+            line-height: 1.2;
+            margin: 1px 0 3px;
             color: #000000;
-            letter-spacing: 0.1px;
+            letter-spacing: 0.2px;
         }
 
         .ipw-recipient-address {
-            font-size: 6.2px;
-            line-height: 1.2;
+            font-size: 9.5px;
+            line-height: 1.32;
             color: #111111;
         }
 
         .ipw-contact-row {
-            font-size: 6.2px;
+            font-size: 9.5px;
             font-weight: 700;
-            line-height: 1.2;
+            line-height: 1.3;
             color: #000;
-            margin-top: 1.2px;
+            margin-top: 3px;
         }
 
         /* SECTION 2: FROM & LOGO */
@@ -301,7 +302,7 @@ $show_weight = get_option('ipw_show_weight_on_label', 'no') === 'yes';
             display: flex;
             justify-content: space-between;
             align-items: stretch;
-            gap: 2.5px;
+            gap: 4px;
         }
 
         .ipw-from-left {
@@ -310,41 +311,41 @@ $show_weight = get_option('ipw_show_weight_on_label', 'no') === 'yes';
         }
 
         .ipw-sender-name {
-            font-size: 7.2px;
+            font-size: 10.5px;
             font-weight: 800;
-            line-height: 1.15;
-            margin-bottom: 0.8px;
+            line-height: 1.2;
+            margin-bottom: 2px;
             color: #000;
         }
 
         .ipw-from-address {
-            font-size: 5.8px;
-            line-height: 1.18;
+            font-size: 8.5px;
+            line-height: 1.28;
             color: #111111;
         }
 
         .ipw-from-right {
-            flex: 0 0 17mm;
+            flex: 0 0 26mm;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .ipw-client-logo-box {
-            border: 0.8px solid #94a3b8;
-            border-radius: 2px;
-            padding: 1.5px;
+            border: 1px solid #94a3b8;
+            border-radius: 3px;
+            padding: 3px;
             background: #ffffff;
             width: 100%;
             height: 100%;
-            min-height: 13.5mm;
+            min-height: 21mm;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .ipw-client-logo-img {
-            max-height: 12.5mm;
+            max-height: 19mm;
             max-width: 100%;
             object-fit: contain;
             display: block;
@@ -352,40 +353,40 @@ $show_weight = get_option('ipw_show_weight_on_label', 'no') === 'yes';
 
         /* SECTION 3: ITEM DETAIL TABLE */
         .ipw-items-header {
-            font-size: 6.8px;
+            font-size: 9.5px;
             font-weight: 800;
             text-decoration: underline;
-            margin-bottom: 1.2px;
-            letter-spacing: 0.2px;
+            margin-bottom: 3px;
+            letter-spacing: 0.3px;
         }
 
         .ipw-items-table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 5.8px;
-            line-height: 1.15;
+            font-size: 8.5px;
+            line-height: 1.25;
         }
 
         .ipw-items-table th {
             text-align: left;
-            padding: 1.2px 2px;
-            border-bottom: 0.8px solid #cbd5e1;
+            padding: 2.5px 3.5px;
+            border-bottom: 1px solid #cbd5e1;
             font-weight: 800;
             background: #f1f5f9;
-            font-size: 5.6px;
+            font-size: 8px;
             color: #1e293b;
         }
 
         .ipw-items-table td {
-            padding: 1.2px 2px;
+            padding: 2.5px 3.5px;
             vertical-align: top;
             border-bottom: 0.5px solid #f1f5f9;
         }
 
-        .col-sr { width: 12px; text-align: center; }
+        .col-sr { width: 18px; text-align: center; }
         .col-name { font-weight: 700; }
-        .col-hsn { width: 22px; text-align: center; }
-        .col-qty { width: 26px; text-align: right; white-space: nowrap; }
+        .col-hsn { width: 32px; text-align: center; }
+        .col-qty { width: 38px; text-align: right; white-space: nowrap; }
 
         /* SECTION 4: INDIA POST DETAILS & BARCODE */
         .ipw-section-post {
@@ -393,33 +394,33 @@ $show_weight = get_option('ipw_show_weight_on_label', 'no') === 'yes';
         }
 
         .ipw-post-service-title {
-            font-size: 6.8px;
+            font-size: 10.5px;
             font-weight: 900;
-            letter-spacing: 0.2px;
+            letter-spacing: 0.3px;
             text-decoration: underline;
             display: block;
-            margin-bottom: 0.8px;
+            margin-bottom: 2px;
         }
 
         .ipw-contract-line {
-            font-size: 5.5px;
+            font-size: 8.5px;
             font-weight: 700;
             color: #222;
-            margin-bottom: 1.2px;
-            letter-spacing: 0.1px;
+            margin-bottom: 3px;
+            letter-spacing: 0.2px;
         }
 
         .ipw-barcode-wrap {
             text-align: center;
-            margin: 0.8px 0;
+            margin: 2px 0;
             overflow: hidden;
         }
 
         .ipw-barcode-graphic svg {
-            width: 44mm !important;
+            width: 72mm !important;
             max-width: 98% !important;
             height: auto !important;
-            max-height: 10.5mm !important;
+            max-height: 17mm !important;
             display: block !important;
             margin: 0 auto !important;
         }
@@ -428,39 +429,39 @@ $show_weight = get_option('ipw_show_weight_on_label', 'no') === 'yes';
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-top: 1.2px;
-            margin-top: 1.2px;
-            border-top: 0.8px dashed #94a3b8;
-            font-size: 6.5px;
+            padding-top: 3px;
+            margin-top: 3px;
+            border-top: 1px dashed #94a3b8;
+            font-size: 9.5px;
             font-weight: 800;
         }
 
         .ipw-dest-pin-box {
             font-weight: 800;
-            font-size: 6.5px;
+            font-size: 9.5px;
         }
 
         .ipw-dest-pin-box .pin-val {
-            font-size: 8.5px;
+            font-size: 13px;
             font-weight: 900;
         }
 
         .ipw-ord-wt {
             font-weight: 700;
-            font-size: 6px;
+            font-size: 9px;
             text-align: right;
-            line-height: 1.2;
+            line-height: 1.25;
         }
 
         .ipw-cod-strip {
             background: #000000;
             color: #ffffff;
-            padding: 1.2px 3px;
-            font-size: 6px;
+            padding: 2.5px 5px;
+            font-size: 9px;
             font-weight: 900;
             text-align: center;
-            margin-top: 1.2px;
-            letter-spacing: 0.3px;
+            margin-top: 2.5px;
+            letter-spacing: 0.4px;
         }
 
         /* PRINT MEDIA STYLES - Strict A6 Sheet (105mm x 148mm) */
@@ -479,8 +480,9 @@ $show_weight = get_option('ipw_show_weight_on_label', 'no') === 'yes';
                 background: #ffffff !important;
             }
 
-            .ipw-grid-label-slot {
+            .ipw-grid-label-slot.is-empty {
                 border-color: transparent !important;
+                background: #ffffff !important;
             }
 
             .ipw-sheet-toolbar,
