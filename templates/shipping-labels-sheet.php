@@ -197,11 +197,11 @@ $show_weight = get_option('ipw_show_weight_on_label', 'no') === 'yes';
             letter-spacing: 0.5px;
         }
 
-        /* The A4 Sheet (210mm x 284mm safe printable area, 2x2 Grid of A6 Labels) */
+        /* The A4 Sheet (210mm x 296mm with 8mm top/bottom & 5mm left/right padding, 2x2 Grid of A6 Labels) */
         .ipw-a6-sheet {
-            width: 200mm;
-            height: 280mm;
-            max-height: 280mm;
+            width: 210mm;
+            height: 296mm;
+            max-height: 296mm;
             background: #ffffff;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
             box-sizing: border-box;
@@ -209,7 +209,7 @@ $show_weight = get_option('ipw_show_weight_on_label', 'no') === 'yes';
             grid-template-columns: 98mm 98mm;
             grid-template-rows: 138mm 138mm;
             gap: 4mm 4mm;
-            padding: 0;
+            padding: 8mm 5mm;
             overflow: hidden;
             page-break-after: always;
             break-after: page;
@@ -513,11 +513,11 @@ $show_weight = get_option('ipw_show_weight_on_label', 'no') === 'yes';
             }
 
             .ipw-a6-sheet {
-                width: 200mm !important;
-                height: 280mm !important;
-                max-height: 280mm !important;
-                margin: 0 auto !important;
-                padding: 0 !important;
+                width: 210mm !important;
+                height: 296mm !important;
+                max-height: 296mm !important;
+                margin: 0 !important;
+                padding: 8mm 5mm !important;
                 border: none !important;
                 box-shadow: none !important;
                 display: grid !important;
