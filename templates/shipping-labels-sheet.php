@@ -197,18 +197,18 @@ $show_weight = get_option('ipw_show_weight_on_label', 'no') === 'yes';
             letter-spacing: 0.5px;
         }
 
-        /* The A4 Sheet (210mm x 297mm, 2x2 Grid of A6 105mm x 148.5mm Labels) */
+        /* The A4 Sheet (210mm x 284mm safe printable area, 2x2 Grid of A6 Labels) */
         .ipw-a6-sheet {
-            width: 210mm;
-            height: 297mm;
-            max-height: 297mm;
+            width: 200mm;
+            height: 280mm;
+            max-height: 280mm;
             background: #ffffff;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
             box-sizing: border-box;
             display: grid;
-            grid-template-columns: 105mm 105mm;
-            grid-template-rows: 148.5mm 148.5mm;
-            gap: 0;
+            grid-template-columns: 98mm 98mm;
+            grid-template-rows: 138mm 138mm;
+            gap: 4mm 4mm;
             padding: 0;
             overflow: hidden;
             page-break-after: always;
@@ -220,17 +220,17 @@ $show_weight = get_option('ipw_show_weight_on_label', 'no') === 'yes';
             break-after: auto;
         }
 
-        /* Individual A6 Label Card (105mm x 148.5mm quadrant) */
+        /* Individual A6 Label Card (fits cleanly in 105mm x 148.5mm A6 quadrant) */
         .ipw-grid-label-slot {
-            width: 105mm;
-            height: 148.5mm;
+            width: 98mm;
+            height: 138mm;
             box-sizing: border-box;
             border: 1px dashed #cbd5e1;
             background: #ffffff;
-            padding: 4mm;
+            padding: 3mm;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            justify-content: flex-start;
             position: relative;
             overflow: hidden;
         }
@@ -511,9 +511,9 @@ $show_weight = get_option('ipw_show_weight_on_label', 'no') === 'yes';
             }
 
             .ipw-a6-sheet {
-                width: 210mm !important;
-                height: 297mm !important;
-                max-height: 297mm !important;
+                width: 200mm !important;
+                height: 280mm !important;
+                max-height: 280mm !important;
                 margin: 0 !important;
                 padding: 1mm 0 !important;
                 border: none !important;
