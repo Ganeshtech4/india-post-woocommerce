@@ -29,10 +29,10 @@ $show_weight = get_option('ipw_show_weight_on_label', 'no') === 'yes';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo esc_html(sprintf(__('India Post Shipping Labels - %d Labels (%d A6 Sheet%s)', 'india-post-woocommerce'), $total_labels, $total_sheets, $total_sheets > 1 ? 's' : '')); ?></title>
     <style>
-        /* Exact A6 Sheet Specification (105mm x 148mm) */
+        /* Exact A4 Sheet Specification (210mm x 297mm) with 4x A6 Labels (105mm x 148.5mm each) */
         @page {
-            size: 105mm 148mm;
-            margin: 2mm;
+            size: A4 portrait;
+            margin: 0;
         }
 
         * {
@@ -186,7 +186,7 @@ $show_weight = get_option('ipw_show_weight_on_label', 'no') === 'yes';
         }
 
         .ipw-sheet-header-meta {
-            width: 101mm;
+            width: 210mm;
             margin-bottom: 5px;
             display: flex;
             justify-content: space-between;
@@ -197,21 +197,19 @@ $show_weight = get_option('ipw_show_weight_on_label', 'no') === 'yes';
             letter-spacing: 0.5px;
         }
 
-        /* The A6 Sheet (101mm x 144mm inside 2mm page margin, 2x2 Grid) */
+        /* The A4 Sheet (210mm x 297mm, 2x2 Grid of A6 105mm x 148.5mm Labels) */
         .ipw-a6-sheet {
-            width: 101mm;
-            height: 144mm;
-            max-height: 144mm;
+            width: 210mm;
+            height: 297mm;
+            max-height: 297mm;
             background: #ffffff;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
             box-sizing: border-box;
             display: grid;
-            grid-template-columns: calc(50% - 1.5mm) calc(50% - 1.5mm);
-            grid-template-rows: auto auto;
-            align-content: space-between;
-            justify-content: space-between;
-            gap: 2mm 3mm;
-            padding: 1mm 0;
+            grid-template-columns: 105mm 105mm;
+            grid-template-rows: 148.5mm 148.5mm;
+            gap: 0;
+            padding: 0;
             overflow: hidden;
             page-break-after: always;
             break-after: page;
@@ -222,19 +220,19 @@ $show_weight = get_option('ipw_show_weight_on_label', 'no') === 'yes';
             break-after: auto;
         }
 
-        /* Individual Label Card (Clean, tight, no empty space inside) */
+        /* Individual A6 Label Card (105mm x 148.5mm quadrant) */
         .ipw-grid-label-slot {
-            width: 100%;
-            height: auto;
+            width: 105mm;
+            height: 148.5mm;
             box-sizing: border-box;
-            border: 1.2px solid #000000;
-            border-radius: 3px;
+            border: 1px dashed #cbd5e1;
             background: #ffffff;
-            padding: 1.8mm 2mm;
+            padding: 4mm;
             display: flex;
             flex-direction: column;
-            justify-content: flex-start;
+            justify-content: space-between;
             position: relative;
+            overflow: hidden;
         }
 
         .ipw-grid-label-slot.is-empty {
@@ -468,19 +466,21 @@ $show_weight = get_option('ipw_show_weight_on_label', 'no') === 'yes';
         /* PRINT MEDIA STYLES - Strict A6 Sheet (105mm x 148mm) */
         @media print {
             @page {
-                size: 105mm 148mm;
-                margin: 2mm;
+                size: A4 portrait;
+                margin: 0;
             }
 
             html, body {
-                width: 101mm !important;
-                height: 144mm !important;
-                max-width: 101mm !important;
-                max-height: 144mm !important;
+                width: 210mm !important;
+                height: auto !important;
+                max-width: 210mm !important;
                 margin: 0 !important;
                 padding: 0 !important;
                 background: #ffffff !important;
-                overflow: hidden !important;
+            }
+
+            .ipw-grid-label-slot {
+                border-color: transparent !important;
             }
 
             .ipw-sheet-toolbar,
